@@ -1,0 +1,21 @@
+node_modules/
+dist/
+qa/
+
+# Local visual review artifacts
+implementation-*.png
+implementation-*.jpg
+design-qa*.png
+design-qa*.jpg
+design-qa.md
+reference-*.png
+reference-*.jpg
+AGENTS.md
+
+# Unused source and contact-sheet assets
+public/assets/*-source.*
+public/assets/project-covers-contact-sheet.png
+public/assets/infj-plant-sticker.jpg
+
+.DS_Store
+*.log
