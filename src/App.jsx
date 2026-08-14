@@ -1,5 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
+const BASE_PATH = import.meta.env.BASE_URL === '/' ? '' : import.meta.env.BASE_URL.replace(/\/$/, '')
+const assetUrl = (file) => `${import.meta.env.BASE_URL}assets/${file}`
+const routeHref = (to) => `${BASE_PATH}${to}` || '/'
+const currentRoute = () => {
+  const pathname = window.location.pathname || '/'
+  if (!BASE_PATH) return pathname
+  if (pathname === BASE_PATH) return '/'
+  if (pathname.startsWith(`${BASE_PATH}/`)) return pathname.slice(BASE_PATH.length) || '/'
+  return '/'
+}
+
 const projects = [
   {
     id: 1, slug: 'kinetic-youth', label: 'ui design', category: 'Visual', title: 'Kinetic Youth', date: '2 / 06', year: '2026',
@@ -64,9 +75,9 @@ const notes = [
 ]
 
 function useRoute() {
-  const [path, setPath] = useState(() => window.location.pathname || '/')
+  const [path, setPath] = useState(currentRoute)
   useEffect(() => {
-    const onPopState = () => setPath(window.location.pathname || '/')
+    const onPopState = () => setPath(currentRoute())
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
@@ -75,7 +86,7 @@ function useRoute() {
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
-    window.history.pushState({}, '', to)
+    window.history.pushState({}, '', routeHref(to))
     setPath(to)
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
@@ -83,7 +94,7 @@ function useRoute() {
 }
 
 function RouteLink({ to, navigate, className = '', children, ...props }) {
-  return <a href={to} className={className} onClick={(event) => {
+  return <a href={routeHref(to)} className={className} onClick={(event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
     navigate(to)
@@ -115,7 +126,7 @@ function StickerEyes() {
 }
 
 function IdeaSticker() {
-  return <img className="sticker sticker-idea" src="/assets/infj-plant-sticker.png" alt="" aria-hidden="true" draggable="false" />
+  return <img className="sticker sticker-idea" src={assetUrl('infj-plant-sticker.png')} alt="" aria-hidden="true" draggable="false" />
 }
 
 function HomePage({ navigate }) {
@@ -156,13 +167,13 @@ function HomePage({ navigate }) {
 
   return <main className="portfolio-page home-page">
     <div className="ambient ambient-one" /><div className="ambient ambient-two" />
-    <img className="glass-word" src="/assets/welcome-tube-frosted-white.png" alt="" aria-hidden="true" draggable="false" />
+    <img className="glass-word" src={assetUrl('welcome-tube-frosted-white.png')} alt="" aria-hidden="true" draggable="false" />
     <section className="portfolio-stage" ref={stageRef} aria-label="LAILAI LAB design portfolio" data-look-x="0.000" data-look-y="0.000">
       <p className="microcopy microcopy-left">AI DESIGN PORTFOLIO</p><p className="microcopy microcopy-right">MOVE YOUR MOUSE</p>
       <div className="folder-scene">
         <div className="card-fan" aria-label="Project previews">
           {projects.map((project) => <button key={project.id} className="project-card" style={{ '--fan-angle': `${project.angle}deg`, '--fan-x': project.x, '--closed-x': project.closedX, '--fan-y': `${project.y}px`, '--fan-z': `${project.z}px`, '--card-index': project.id }} aria-label={`Open ${project.title} project`} onClick={() => navigate(`/work/${project.slug}`)}>
-            <img src={`/assets/project-${project.id}.webp`} alt="" draggable="false" />
+            <img src={assetUrl(`project-${project.id}.webp`)} alt="" draggable="false" />
             <span className="card-meta"><strong>{project.title}</strong><small>{project.date}</small></span>
           </button>)}
         </div>
@@ -192,7 +203,7 @@ function WorkPage({ navigate }) {
     <div className="work-toolbar"><p>{String(visibleProjects.length).padStart(2, '0')} projects</p><div className="filter-list" aria-label="Filter projects">{filters.map((item) => <button key={item} type="button" className={filter === item ? 'is-active' : ''} onClick={() => setFilter(item)}>{item}</button>)}</div></div>
     <section className="work-grid" aria-live="polite">
       {visibleProjects.map((project, index) => <RouteLink key={project.id} to={`/work/${project.slug}`} navigate={navigate} className={`work-card ${index === 0 && filter === 'All' ? 'work-card-featured' : ''}`} style={{ '--project-accent': project.accent }}>
-        <div className="work-card-image"><img src={`/assets/project-${project.id}.webp`} alt={`${project.title} project cover`} /><span className="work-card-open">View case <b>↗</b></span></div>
+        <div className="work-card-image"><img src={assetUrl(`project-${project.id}.webp`)} alt={`${project.title} project cover`} /><span className="work-card-open">View case <b>↗</b></span></div>
         <div className="work-card-meta"><p>{project.category} · {project.year}</p><h2>{project.title}</h2><span>{project.date}</span></div>
       </RouteLink>)}
     </section>
@@ -203,7 +214,7 @@ function AboutPage({ navigate }) {
   return <main className="content-page about-page">
     <PageIntro eyebrow="02 / ABOUT" title={<>Human taste.<br /><em>New tools.</em></>} copy="LAILAI LAB is an independent creative practice exploring the warm, expressive edge of AI-assisted design." />
     <section className="about-hero">
-      <div className="about-image-wrap"><img src="/assets/project-4.webp" alt="LAILAI LAB character-led design work" /><span>Independent creative practice · Shanghai / Everywhere</span></div>
+      <div className="about-image-wrap"><img src={assetUrl('project-4.webp')} alt="LAILAI LAB character-led design work" /><span>Independent creative practice · Shanghai / Everywhere</span></div>
       <div className="about-story"><p className="section-kicker">A small lab for big visual energy.</p><h2>We build identities and digital experiences that feel unmistakably made by people.</h2><p>Our process combines strategy, art direction, creative technology and rapid AI experimentation. The tools move fast; the point of view stays deliberate.</p><p>We work with culture-shaping teams on launches, brand worlds, characters, campaigns and expressive digital moments.</p><RouteLink to="/work" navigate={navigate} className="text-link">See selected work <span>→</span></RouteLink></div>
     </section>
     <section className="capabilities-section"><div><p className="section-number">02.1</p><h2>Capabilities</h2></div><ul><li><span>01</span>Creative direction</li><li><span>02</span>Brand identity</li><li><span>03</span>AI image systems</li><li><span>04</span>Motion direction</li><li><span>05</span>Digital experiences</li></ul></section>
@@ -214,7 +225,7 @@ function AboutPage({ navigate }) {
 function ContentPage({ navigate }) {
   return <main className="content-page notes-page">
     <PageIntro eyebrow="03 / CONTENT" title={<>Notes from<br /><em>inside the lab.</em></>} copy="Experiments, practical process notes and visual observations from the space between design and emerging tools." />
-    <section className="notes-grid">{notes.map((note, index) => <article className={`note-card note-${index + 1}`} key={note.title}><div className="note-image"><img src={`/assets/project-${note.image}.webp`} alt="" /></div><div className="note-copy"><p>{note.tag} · 5 MIN READ</p><h2>{note.title}</h2><span>{note.copy}</span><button type="button" onClick={() => navigate(`/work/${projects[note.image - 1].slug}`)}>Open related project <b>↗</b></button></div></article>)}</section>
+    <section className="notes-grid">{notes.map((note, index) => <article className={`note-card note-${index + 1}`} key={note.title}><div className="note-image"><img src={assetUrl(`project-${note.image}.webp`)} alt="" /></div><div className="note-copy"><p>{note.tag} · 5 MIN READ</p><h2>{note.title}</h2><span>{note.copy}</span><button type="button" onClick={() => navigate(`/work/${projects[note.image - 1].slug}`)}>Open related project <b>↗</b></button></div></article>)}</section>
     <section className="contact-panel"><p>Have a project, a strange idea,<br />or just want to compare notes?</p><a href="mailto:hello@lailai-lab.com">hello@lailai-lab.com <span>↗</span></a><div><span>Instagram</span><span>Behance</span><span>Shanghai · CST</span></div></section>
   </main>
 }
@@ -224,10 +235,10 @@ function ProjectPage({ project, navigate }) {
   const nextProject = projects[(currentIndex + 1) % projects.length]
   return <main className="project-page" style={{ '--project-accent': project.accent }}>
     <section className="project-intro"><RouteLink to="/work" navigate={navigate} className="back-link"><span>←</span> All work</RouteLink><p className="project-count">{String(project.id).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</p><h1>{project.title}</h1><p className="project-blurb">{project.blurb}</p><div className="project-services"><p><span>Year</span>{project.year}</p><p><span>Category</span>{project.category}</p><p><span>Scope</span>{project.services.join(' · ')}</p></div></section>
-    <section className="project-visual project-visual-hero"><img src={`/assets/project-${project.id}.webp`} alt={`${project.title} main project visual`} /><span>{project.label} · LAILAI LAB</span></section>
+    <section className="project-visual project-visual-hero"><img src={assetUrl(`project-${project.id}.webp`)} alt={`${project.title} main project visual`} /><span>{project.label} · LAILAI LAB</span></section>
     <section className="case-copy"><article><span>01 / CHALLENGE</span><h2>{project.challenge}</h2></article><article><span>02 / APPROACH</span><p>{project.approach}</p></article><article><span>03 / OUTCOME</span><p>{project.outcome}</p></article></section>
-    <section className="project-detail-grid"><figure className="project-detail-large"><img src={`/assets/project-${project.id}.webp`} alt={`${project.title} detail crop one`} /></figure><figure className="project-detail-small"><img src={`/assets/project-${project.id}.webp`} alt={`${project.title} detail crop two`} /></figure><div className="project-quote"><p>“Make the system clear enough to grow, and playful enough to remember.”</p><span>LAILAI LAB / creative principle</span></div></section>
-    <section className="next-project"><p>NEXT PROJECT · {String(nextProject.id).padStart(2, '0')}</p><RouteLink to={`/work/${nextProject.slug}`} navigate={navigate}><span>{nextProject.title}</span><b>→</b></RouteLink><img src={`/assets/project-${nextProject.id}.webp`} alt="" /></section>
+    <section className="project-detail-grid"><figure className="project-detail-large"><img src={assetUrl(`project-${project.id}.webp`)} alt={`${project.title} detail crop one`} /></figure><figure className="project-detail-small"><img src={assetUrl(`project-${project.id}.webp`)} alt={`${project.title} detail crop two`} /></figure><div className="project-quote"><p>“Make the system clear enough to grow, and playful enough to remember.”</p><span>LAILAI LAB / creative principle</span></div></section>
+    <section className="next-project"><p>NEXT PROJECT · {String(nextProject.id).padStart(2, '0')}</p><RouteLink to={`/work/${nextProject.slug}`} navigate={navigate}><span>{nextProject.title}</span><b>→</b></RouteLink><img src={assetUrl(`project-${nextProject.id}.webp`)} alt="" /></section>
   </main>
 }
 
