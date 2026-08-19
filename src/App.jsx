@@ -14,7 +14,7 @@ const currentRoute = () => {
 const projects = [
   {
     id: 1, slug: 'kinetic-youth', label: 'ui design', category: 'Visual', title: 'Kinetic Youth', date: '2 / 06', year: '2026',
-    angle: -17, x: -2.55, closedX: -2.5, y: -2, z: 16, accent: '#ff5ca8',
+    angle: -16, openX: -244, openY: -58, openScale: 1.05, fanWidth: 148, fanHeight: 178, fanLayer: 1, delay: 0, closedOffset: -80, closedY: -20, closedAngle: -6, closedScale: .70, closedLayer: 1, accent: '#ff5ca8',
     services: ['Art direction', 'AI image', 'Brand world'],
     blurb: 'A bright identity system that turns youth culture into a kinetic, character-led visual language.',
     challenge: 'Build a flexible identity that could feel energetic across editorial, social and motion without losing its recognisable point of view.',
@@ -23,7 +23,7 @@ const projects = [
   },
   {
     id: 2, slug: 'limitless', label: 'visual', category: 'Brand', title: 'Limitless', date: '4 / 12', year: '2026',
-    angle: -10, x: -1.52, closedX: -1.5, y: -18, z: 30, accent: '#b8ef38',
+    angle: -7, openX: -148, openY: -94, openScale: 1.07, fanWidth: 154, fanHeight: 166, fanLayer: 3, delay: 34, closedOffset: -41, closedY: -22, closedAngle: -3, closedScale: .73, closedLayer: 2, accent: '#b8ef38',
     services: ['Identity', 'Campaign', '3D character'],
     blurb: 'An optimistic campaign identity built around movement, openness and a bold electric-green palette.',
     challenge: 'Create a youthful campaign system that could scale from a single expressive image to a full seasonal content programme.',
@@ -32,7 +32,7 @@ const projects = [
   },
   {
     id: 3, slug: 'jump-action', label: 'motion', category: 'Motion', title: 'Jump Action', date: '5 / 18', year: '2026',
-    angle: -3, x: -.52, closedX: -.5, y: -28, z: 46, accent: '#43bdf4',
+    angle: -2, openX: -52, openY: -100, openScale: 1.07, fanWidth: 144, fanHeight: 144, fanLayer: 4, delay: 68, closedOffset: -3, closedY: -18, closedAngle: 1, closedScale: .68, closedLayer: 3, accent: '#43bdf4',
     services: ['Motion direction', '3D', 'Social toolkit'],
     blurb: 'A motion-first visual story where oversized gestures and playful characters turn every transition into an event.',
     challenge: 'Translate the physical joy of dance into a compact digital campaign that still reads clearly on small screens.',
@@ -41,7 +41,7 @@ const projects = [
   },
   {
     id: 4, slug: 'design-portfolio', label: 'portfolio', category: 'Digital', title: 'Design Portfolio', date: '7 / 29', year: '2026',
-    angle: 4, x: .52, closedX: .5, y: -28, z: 54, accent: '#6b42d8',
+    angle: 4, openX: 60, openY: -124, openScale: 1.07, fanWidth: 164, fanHeight: 174, fanLayer: 5, delay: 102, closedOffset: 25, closedY: -26, closedAngle: 3, closedScale: .78, closedLayer: 4, accent: '#6b42d8',
     services: ['Web design', 'Creative code', 'Interaction'],
     blurb: 'A compact digital portfolio that makes browsing feel like opening a playful, dimensional archive.',
     challenge: 'Present a wide range of visual work without turning the experience into a conventional grid of thumbnails.',
@@ -50,7 +50,7 @@ const projects = [
   },
   {
     id: 5, slug: 'puploop', label: 'character', category: 'AI Lab', title: 'Puploop', date: '8 / 16', year: '2026',
-    angle: 11, x: 1.53, closedX: 1.5, y: -18, z: 30, accent: '#d8ff21',
+    angle: 8, openX: 152, openY: -48, openScale: 1.06, fanWidth: 140, fanHeight: 126, fanLayer: 3, delay: 136, closedOffset: 59, closedY: 15, closedAngle: 6, closedScale: .66, closedLayer: 5, accent: '#d8ff21',
     services: ['Character design', 'AI workflow', 'World building'],
     blurb: 'A curious character universe exploring how AI-assisted making can still feel warm, imperfect and deeply human.',
     challenge: 'Develop a family of characters that could remain consistent while moving across different AI image and animation workflows.',
@@ -59,7 +59,7 @@ const projects = [
   },
   {
     id: 6, slug: 'rhythm-shift', label: 'dance', category: 'Motion', title: 'Rhythm Shift', date: '9 / 24', year: '2026',
-    angle: 18, x: 2.55, closedX: 2.5, y: -2, z: 16, accent: '#ff5a35',
+    angle: 12, openX: 230, openY: -60, openScale: .96, fanWidth: 144, fanHeight: 188, fanLayer: 1, delay: 170, closedOffset: 88, closedY: -20, closedAngle: 8, closedScale: .68, closedLayer: 6, accent: '#ff5a35',
     services: ['Campaign', 'Motion identity', 'Art direction'],
     blurb: 'A saturated movement campaign where fabric, colour and choreography collide in one continuous visual beat.',
     challenge: 'Create a performance identity that feels spontaneous but remains structured enough for a multi-format campaign rollout.',
@@ -104,24 +104,82 @@ function RouteLink({ to, navigate, className = '', children, ...props }) {
 function SiteHeader({ path, navigate }) {
   const active = path.startsWith('/work') ? 'work' : path === '/about' ? 'about' : path === '/content' ? 'content' : 'home'
   return <header className="site-header">
-    <RouteLink to="/" navigate={navigate} className="site-brand" aria-label="LAILAI LAB home"><span>LAILAI</span><span>LAB</span></RouteLink>
+    <RouteLink to="/" navigate={navigate} className="site-brand" aria-label="LAILAI LAB home"><strong>LAILAI LAB</strong><small>AI / VISUAL / MOTION</small></RouteLink>
     <nav aria-label="Primary navigation">
       <RouteLink to="/work" navigate={navigate} className={active === 'work' ? 'is-active' : ''}>Work</RouteLink>
       <RouteLink to="/about" navigate={navigate} className={active === 'about' ? 'is-active' : ''}>About</RouteLink>
       <RouteLink to="/content" navigate={navigate} className={active === 'content' ? 'is-active' : ''}>Content</RouteLink>
+      <a className="header-contact" href="mailto:hello@lailai-lab.com">Contact</a>
     </nav>
-    <a className="header-contact" href="mailto:hello@lailai-lab.com">Let’s talk <span>↗</span></a>
   </header>
-}
-
-function Eye({ side }) {
-  return <span className={`eye eye-${side}`} aria-hidden="true"><i /></span>
 }
 
 function StickerEyes() {
   return <div className="sticker sticker-eyes" aria-hidden="true">
-    <span className="sticker-ring">PUPLOOP · DESIGN PORTFOLIO ·</span>
-    <Eye side="left" /><Eye side="right" />
+    <svg viewBox="0 0 109 109" role="presentation" focusable="false">
+      <defs>
+        <radialGradient id="sticker-yellow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(39 31) rotate(48) scale(69)">
+          <stop stopColor="#fff36b" />
+          <stop offset=".38" stopColor="#ffd91a" />
+          <stop offset="1" stopColor="#ffbf00" />
+        </radialGradient>
+        <radialGradient id="sticker-eye-white" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(39 49) rotate(58) scale(24)">
+          <stop stopColor="#fff" />
+          <stop offset=".58" stopColor="#fff" />
+          <stop offset=".82" stopColor="#f4f3ee" />
+          <stop offset="1" stopColor="#d8d3c7" />
+        </radialGradient>
+        <radialGradient id="sticker-pupil-black" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1.5 -2) rotate(106) scale(13)">
+          <stop stopColor="#303030" />
+          <stop offset=".42" stopColor="#080808" />
+          <stop offset="1" />
+        </radialGradient>
+        <filter id="sticker-drop" x="1" y="1" width="108" height="108" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+          <feDropShadow dx="1.8" dy="3" stdDeviation="1.5" floodColor="#0f2731" floodOpacity=".42" />
+        </filter>
+        <filter id="sticker-eye-shadow" x="-30%" y="-30%" width="170%" height="180%" colorInterpolationFilters="sRGB">
+          <feDropShadow dy="2.2" stdDeviation="2.1" floodColor="#071f29" floodOpacity=".36" />
+        </filter>
+        <clipPath id="sticker-left-eye-clip"><circle cx="42.5" cy="57" r="10.8" /></clipPath>
+        <clipPath id="sticker-right-eye-clip"><circle cx="66.5" cy="52.2" r="10.8" /></clipPath>
+        <path id="sticker-top-type" d="M20.5 52.5A35.5 35.5 0 0 1 89.5 52.5" />
+        <path id="sticker-bottom-type" d="M22.5 72.5A37.5 37.5 0 0 0 87.5 72.5" />
+      </defs>
+
+      <circle cx="56.2" cy="57.2" r="46" fill="#123542" opacity=".74" />
+      <circle cx="54.5" cy="54.5" r="45.7" fill="white" filter="url(#sticker-drop)" />
+      <circle cx="54.5" cy="54.5" r="41.1" fill="url(#sticker-yellow)" stroke="#11181b" strokeWidth="1.05" />
+      <circle cx="54.5" cy="54.5" r="39.4" fill="none" stroke="white" strokeOpacity=".55" strokeWidth=".85" />
+
+      <path d="M19.8 48.2c-1.2 4.9-1 10.1.6 15" fill="none" stroke="#101619" strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M89.2 43.2c1.7 4.8 2.2 10 1.3 15" fill="none" stroke="#101619" strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M82 30.5l1.25 3.2 3.2 1.25-3.2 1.25L82 39.4l-1.25-3.2-3.2-1.25 3.2-1.25L82 30.5Z" fill="white" />
+
+      <text className="sticker-svg-type">
+        <textPath href="#sticker-top-type" startOffset="50%" textAnchor="middle">DESIGN PORTFOLIO</textPath>
+      </text>
+      <text className="sticker-svg-type sticker-svg-type-bottom">
+        <textPath href="#sticker-bottom-type" startOffset="50%" textAnchor="middle">DESIGN PORTFOLIO</textPath>
+      </text>
+
+      <circle cx="42.5" cy="57" r="10.8" fill="url(#sticker-eye-white)" filter="url(#sticker-eye-shadow)" />
+      <circle cx="66.5" cy="52.2" r="10.8" fill="url(#sticker-eye-white)" filter="url(#sticker-eye-shadow)" />
+
+      <g clipPath="url(#sticker-left-eye-clip)">
+        <g className="sticker-svg-pupil">
+          <circle cx="42.5" cy="57" r="5.9" fill="url(#sticker-pupil-black)" />
+          <circle cx="39.9" cy="53.7" r="1.65" fill="white" fillOpacity=".96" />
+          <circle cx="45.1" cy="59.8" r=".95" fill="white" fillOpacity=".82" />
+        </g>
+      </g>
+      <g clipPath="url(#sticker-right-eye-clip)">
+        <g className="sticker-svg-pupil">
+          <circle cx="66.5" cy="52.2" r="5.9" fill="url(#sticker-pupil-black)" />
+          <circle cx="63.9" cy="48.9" r="1.65" fill="white" fillOpacity=".96" />
+          <circle cx="69.1" cy="55" r=".95" fill="white" fillOpacity=".82" />
+        </g>
+      </g>
+    </svg>
   </div>
 }
 
@@ -132,34 +190,62 @@ function IdeaSticker() {
 function HomePage({ navigate }) {
   const stageRef = useRef(null)
   useEffect(() => {
-    const onPointerMove = (event) => {
-      const stage = stageRef.current
+    let frame = 0
+    let pointerX = 0
+    let pointerY = 0
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const stage = stageRef.current
+    const sticker = stage?.querySelector('.sticker-eyes')
+
+    const renderPointer = () => {
+      frame = 0
       if (!stage) return
-      const box = stage.getBoundingClientRect()
-      const centerX = box.left + box.width / 2
-      const centerY = box.top + box.height * .57
-      const dx = Math.max(-1, Math.min(1, (event.clientX - centerX) / (box.width * .38)))
-      const dy = Math.max(-1, Math.min(1, (event.clientY - centerY) / (box.height * .34)))
-      stage.style.setProperty('--look-x', dx.toFixed(3))
-      stage.style.setProperty('--look-y', dy.toFixed(3))
-      stage.dataset.lookX = dx.toFixed(3)
-      stage.dataset.lookY = dy.toFixed(3)
-      stage.style.setProperty('--tilt-x', `${(dy * -2.2).toFixed(2)}deg`)
-      stage.style.setProperty('--tilt-y', `${(dx * 2.7).toFixed(2)}deg`)
+      const stickerBox = sticker?.getBoundingClientRect()
+      const centerX = stickerBox ? stickerBox.left + stickerBox.width / 2 : window.innerWidth / 2
+      const centerY = stickerBox ? stickerBox.top + stickerBox.height / 2 : window.innerHeight * .57
+      const vectorX = pointerX - centerX
+      const vectorY = pointerY - centerY
+      const distance = Math.hypot(vectorX, vectorY)
+      const responseRadius = Math.max(74, Math.min(window.innerWidth, window.innerHeight) * .18)
+      const strength = Math.min(1, distance / responseRadius)
+      const dx = distance ? (vectorX / distance) * strength : 0
+      const dy = distance ? (vectorY / distance) * strength : 0
+      const lookX = dx.toFixed(3)
+      const lookY = dy.toFixed(3)
+
+      stage.style.setProperty('--look-x', lookX)
+      stage.style.setProperty('--look-y', lookY)
+      stage.style.setProperty('--tilt-x', reduceMotion.matches ? '0deg' : `${(dy * -2.2).toFixed(2)}deg`)
+      stage.style.setProperty('--tilt-y', reduceMotion.matches ? '0deg' : `${(dx * 2.7).toFixed(2)}deg`)
+      stage.dataset.lookX = lookX
+      stage.dataset.lookY = lookY
+    }
+
+    const onPointerMove = (event) => {
+      pointerX = event.clientX
+      pointerY = event.clientY
+      if (!frame) frame = window.requestAnimationFrame(renderPointer)
     }
     const onPointerLeave = () => {
-      stageRef.current?.style.setProperty('--look-x', 0)
-      stageRef.current?.style.setProperty('--look-y', 0)
-      stageRef.current?.style.setProperty('--tilt-x', '0deg')
-      stageRef.current?.style.setProperty('--tilt-y', '0deg')
-      if (stageRef.current) {
-        stageRef.current.dataset.lookX = '0.000'
-        stageRef.current.dataset.lookY = '0.000'
+      if (frame) {
+        window.cancelAnimationFrame(frame)
+        frame = 0
+      }
+      const stage = stageRef.current
+      if (stage) {
+        stage.style.setProperty('--look-x', 0)
+        stage.style.setProperty('--look-y', 0)
+        stage.style.setProperty('--tilt-x', '0deg')
+        stage.style.setProperty('--tilt-y', '0deg')
+        stage.dataset.lookX = '0.000'
+        stage.dataset.lookY = '0.000'
       }
     }
-    window.addEventListener('pointermove', onPointerMove)
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true })
     document.documentElement.addEventListener('pointerleave', onPointerLeave)
     return () => {
+      if (frame) window.cancelAnimationFrame(frame)
       window.removeEventListener('pointermove', onPointerMove)
       document.documentElement.removeEventListener('pointerleave', onPointerLeave)
     }
@@ -171,21 +257,21 @@ function HomePage({ navigate }) {
     <section className="portfolio-stage" ref={stageRef} aria-label="LAILAI LAB design portfolio" data-look-x="0.000" data-look-y="0.000">
       <p className="microcopy microcopy-left">AI DESIGN PORTFOLIO</p><p className="microcopy microcopy-right">MOVE YOUR MOUSE</p>
       <div className="folder-scene">
-        <div className="card-fan" aria-label="Project previews">
-          {projects.map((project) => <button key={project.id} className="project-card" style={{ '--fan-angle': `${project.angle}deg`, '--fan-x': project.x, '--closed-x': project.closedX, '--fan-y': `${project.y}px`, '--fan-z': `${project.z}px`, '--card-index': project.id }} aria-label={`Open ${project.title} project`} onClick={() => navigate(`/work/${project.slug}`)}>
-            <img src={assetUrl(`project-${project.id}.webp`)} alt="" draggable="false" />
-            <span className="card-meta"><strong>{project.title}</strong><small>{project.date}</small></span>
-          </button>)}
-        </div>
-        <div className="folder-back" aria-hidden="true"><span /></div>
-        <div className="folder-front">
-          <StickerEyes /><IdeaSticker /><strong className="owner-name">LAILAI LAB</strong>
-          <button className="folder-arrow" type="button" aria-label="View selected work" onClick={() => navigate('/work')}><span>→</span></button>
-          <span className="folder-shine" aria-hidden="true" />
+        <div className="folder-float-group">
+          <div className="card-fan" aria-label="Project previews">
+            {projects.map((project) => <button key={project.id} className="project-card" style={{ '--fan-angle': `${project.angle}deg`, '--fan-x': project.openX, '--fan-y': project.openY, '--fan-open-scale': project.openScale, '--fan-width': project.fanWidth, '--fan-height': project.fanHeight, '--fan-layer': project.fanLayer, '--card-delay': `${project.delay}ms`, '--closed-offset': `${project.closedOffset}px`, '--closed-y': `${project.closedY}px`, '--closed-angle': `${project.closedAngle}deg`, '--closed-scale': project.closedScale, '--closed-layer': project.closedLayer, '--card-index': project.id }} aria-label={`Open ${project.title} project`} onClick={() => navigate(`/work/${project.slug}`)}>
+              <img src={assetUrl(`project-${project.id}.webp`)} alt="" draggable="false" />
+            </button>)}
+          </div>
+          <div className="folder-back" aria-hidden="true"><span /></div>
+          <div className="folder-front">
+            <StickerEyes /><IdeaSticker /><strong className="owner-name">LAILAI LAB</strong>
+            <button className="folder-arrow" type="button" aria-label="View selected work" onClick={() => navigate('/work')}><span>→</span></button>
+            <span className="folder-shine" aria-hidden="true" />
+          </div>
         </div>
       </div>
-      <p className="hover-hint"><span />Hover to explore<span /></p>
-      <RouteLink to="/work" navigate={navigate} className="home-index-link">Selected work <span>↓</span></RouteLink>
+      <div className="home-project-count" aria-label="Six projects from 2026"><span aria-hidden="true" /><RouteLink to="/work" navigate={navigate}>06 PROJECTS · 2026</RouteLink></div>
     </section>
   </main>
 }
